@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro Release Tape — Synthetic Event Study</title><link rel="stylesheet" href="tape.css"><script src="tape-data.js" defer></script><script src="tape.js" defer></script></head>
+<body>
+<header class="mast"><div class="brand"><span class="stamp" aria-hidden="true">◈</span><span>RESEARCH EDITION <small>01 / EVENT MICROSTRUCTURE</small></span></div><a href="https://github.com/rpate2000/Bloomberg-Terminal-Analytics-Project">Methods &amp; source ↗</a></header>
+<main>
+<div class="intro"><div><p class="eyebrow"><span class="indicator"></span> SYNTHETIC RESEARCH / VINTAGE-LOCKED</p><h1>Macro release <em>tape.</em></h1><p class="deck">What became visible when the release hit? Compare an event with four quiet windows, then test whether the direction holds across releases without using later revisions.</p></div>
+<div class="issue"><div class="eyebrow">Research archive <span>2026 / 01</span></div><strong id="tick-count">1,038,240</strong><span>synthetic price observations</span><div class="issue-rule"></div><p>96 release clocks<br>3 asset reactions per window</p></div></div>
+<section class="controls" aria-label="Study filters"><label>Release family<select id="family"></select></label><label>Instrument<select id="asset"></select></label><label>Horizon<select id="window"></select></label></section>
+<div class="layout">
+<section class="feed" aria-labelledby="releases"><div class="section-index">I <span>SELECT EVENT</span></div><h2 id="releases">Dispatches</h2><p id="feed-note"></p><div id="event-list" class="ticker"></div></section>
+<div class="reading">
+<section class="scope" aria-labelledby="tape-heading"><div class="section-index">II <span>OBSERVED EVENT WINDOW</span></div>
+<div class="scope-head"><h2 id="tape-heading">Reaction envelope</h2><button id="export" type="button">CSV evidence ↓</button></div>
+<p id="chart-caption"></p><div id="chart"></div><div class="key"><span><b></b> Release</span><span><i></i> Range of four earlier placebo windows</span><span><u></u> Placebo median</span></div>
+<div id="contrast" class="contrast"></div></section>
+<section class="vintage" aria-labelledby="vintage-heading"><div class="section-index">III <span>AVAILABILITY AUDIT</span></div><h2 id="vintage-heading">The data cut</h2><p>Only the first published value and prior consensus enter the study. Later revisions are shown for audit, never used to label the event.</p><ol id="vintages"></ol></section>
+<section class="study" aria-labelledby="study-heading"><div class="section-index">IV <span>RELATIVE TO PLACEBO</span></div><h2 id="study-heading">Matched inference</h2><p id="study-intro"></p><div id="inference"></div><details><summary>Open the identification notes</summary><p>Each event is compared with four earlier windows at the same clock time. The pooled statistic averages surprise-aligned differences equally across releases. Intervals resample releases, not ticks. The randomization benchmark reassigns one release label among the five windows within each matched set, conditional on the observed first-print surprise direction. Its exchangeability assumption is true by construction only for the modeled null; it is not guaranteed in real markets. The four horizons are exploratory and their p-values are unadjusted.</p></details></section>
+</div></div>
+<aside class="limits"><strong>Scope</strong><p>A reproducible educational simulation. No live quotes, real macroeconomic prints, Bloomberg data or affiliation. The generated placebo sessions ignore real holidays and event calendars; the patterns are imposed by the generator, not investment evidence.</p></aside>
+</main><footer>Macro Release Tape <span>seed 20261213 / USD analysis units</span></footer></body></html>
