@@ -10,11 +10,23 @@ The portfolio does not use Bloomberg software, proprietary data or branding. It 
 
 At +5 minutes, the two-year yield moved **+1.83 bp** in the direction of the initial inflation surprise, relative to the mean of four earlier placebo windows. This is the mean across **24 synthetic inflation releases** (release-level bootstrap interval **+1.21 to +2.42 bp**). The observed difference is a property of the simulated signal and noise, not a result about real-world monetary policy.
 
+## Market replay
+
+![Market replay dashboard](market-replay.png)
+
+Choose a release and use Replay or drag the time slider. The chart advances one minute per half second at 1×. Figures above the chart and in What changed always refer to the selected study horizon. This retrospective visualization displays the complete study results even during playback.
+
+- **Line** compares cumulative moves with the range and median of four quiet windows.
+- **Candles** displays 60 one-minute bars per instrument. Each bar ends at its labeled minute and includes the previous twelve five-second observations, including the close and excluding the prior close. Values are changes in basis points relative to T−5 seconds.
+- **P&L** multiplies the signed move from T−5 seconds by a hypothetical USD amount per basis point. Long means positive exposure to the selected measure, including yield. This illustration omits transaction costs and does not model a bond price or a trading strategy.
+
+Regenerate the candle snapshot with `python candles.py` and check it with `python -m unittest test_bars`. The static interface uses native SVG and JavaScript, with no external market feed.
+
 ## Explore it
 
 1. Select a **release family**, **asset** and **horizon**. For the headline example select Inflation, Two-year yield, +5 minutes.
-2. Open a dispatch. Read the blue event tape against the peach min–max band and its dashed placebo median. The highlight is the selected horizon; the individual dispatch comparison uses the placebo **mean**, not the median.
-3. Inspect **The data cut**. Confirm the consensus precedes T, the first print is known at T, and the later revision is explicitly excluded from the surprise signal.
+2. Select a release. Read the gold event line against the blue min–max band and dashed placebo median. The dotted marker is the selected horizon; the individual dispatch comparison uses the placebo **mean**, not the median.
+3. Inspect **Release history**. Confirm the consensus precedes T, the first print is known at T, and the later revision is explicitly excluded from the surprise signal.
 4. Compare all four horizons in **Matched inference**, which aligns effects to first-print surprise direction. Export selected event-window evidence as a 61-row CSV.
 
 ## Data and methodology
